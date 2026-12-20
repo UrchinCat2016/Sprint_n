@@ -8,9 +8,11 @@ class TestCreateListing:
         response = api.create_listing(listing_owner.token, LISTING_DATA)
         payload = response.json()
         offers = api.own_listings(listing_owner.token)
-        created_listing = next(offer for offer in offers if offer["id"] == payload["id"])
-        saved_data = {key: created_listing[key] for key in LISTING_DATA}
+        listings_by_id = {offer["id"]: offer for offer in offers}
+        created_listing = listings_by_id.get(payload.get("id"), {})
+        saved_data = {key: created_listing.get(key) for key in LISTING_DATA}
 
         assert response.status_code == HTTPStatus.CREATED
         assert payload["owner"] == listing_owner.user_id
+        assert created_listing, "Созданное объявление не найдено в профиле"
         assert saved_data == LISTING_DATA
