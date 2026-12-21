@@ -1,18 +1,9 @@
-from dataclasses import dataclass, field
-
 import pytest
 import requests
 
 from client import DeskApi
-from data import LISTING_DATA
+from data import LISTING_DATA, Account
 from helpers import generate_credentials
-
-
-@dataclass(frozen=True)
-class Account:
-    user_id: int
-    credentials: dict = field(repr=False)
-    token: str = field(repr=False)
 
 
 @pytest.fixture
